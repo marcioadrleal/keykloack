@@ -1,0 +1,38 @@
+package br.com.curso.spring_keycloak.services.implementation;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
+
+import br.com.curso.spring_keycloak.components.HttpComponent;
+import br.com.curso.spring_keycloak.model.User;
+import br.com.curso.spring_keycloak.services.LoginServices;
+
+public class LoginServiceImpl implements LoginServices<String>{
+
+	@Value("${keycloak.auth-server-url}")
+	private String KeycloakServerUrl;
+	
+	@Value("${keycloak.realm}")
+	private String realm;
+	
+	@Value("${keycloak.resource}")
+	private String clientId;
+	
+	@Value("${keycloak.credentials.secret}")
+	private String clientSecret;
+	
+	@Value("${keycloak.user-login.grant}")
+	private String grantType;
+	
+	@Autowired
+	private HttpComponent httpComponent;
+	
+	
+	@Override
+	public ResponseEntity<String> login(User user) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

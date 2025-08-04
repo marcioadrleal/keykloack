@@ -1,0 +1,24 @@
+package br.com.curso.spring_keycloak.utils;
+
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+
+public class HttpParamsMapBuilder {
+
+	private final MultiValueMap<String, String> params = new LinkedMultiValueMap<>();
+
+	public static HttpParamsMapBuilder builder() {
+		return new HttpParamsMapBuilder();
+	}
+
+	public HttpParamsMapBuilder withClient(String clientId) {
+		params.add("client_id", clientId);
+		return this;
+	}
+
+	public HttpParamsMapBuilder withClientSecret(String clientSecret) {
+		params.add("client_secret", clientSecret);
+		return this;
+	}
+
+}
